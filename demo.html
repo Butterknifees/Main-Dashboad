@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hisaab Dashboard | Powered by Play Theory</title>
     <link rel="stylesheet" href="hisaab_styles.css">
+    <script src="privacy.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -656,6 +657,7 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     Upload Data
                 </span>
+                <button type="button" class="btn-nav-home privacy-toggle"></button>
                 <span>Live Portfolio Analytics</span>
                 <button class="btn btn-secondary btn-export" onclick="generatePDF()">Export Summary PDF</button>
             </div>
@@ -681,7 +683,7 @@
                     <span class="tooltip-text">Compound annual growth of the portfolio's unitized NAV (base 100). Unlike XIRR, it ignores the size and timing of your buys and sells, so it reflects how well the holdings themselves performed, like a mutual fund's CAGR.</span>
                 </div>
             </div>
-            <div class="metric-card glass"><div class="metric-value" id="val-total">₹0</div><div class="metric-label">Current Net Value</div></div>
+            <div class="metric-card glass"><div class="metric-value sensitive" id="val-total">₹0</div><div class="metric-label">Current Net Value</div></div>
             <div class="metric-card glass">
                 <div class="metric-value" id="val-vol">--%</div>
                 <div class="metric-label tooltip-container">
@@ -1016,6 +1018,7 @@
         let dashboardData = null;
         let simulatorData = null;
         let navChart = null;
+        let valueChart = null;
         let dynamicModelNav = null;
         let triMap = {};
         let nifty50TriNav = null;
@@ -1142,22 +1145,24 @@
             document.getElementById('val-vol').textContent = `${data.metrics.annualized_volatility}%`;
             document.getElementById('val-daily-vol').textContent = `${data.metrics.daily_volatility}%`;
 
-            new Chart(document.getElementById('valueChart'), { 
-                type: 'line', 
-                data: { 
-                    labels: data.history.dates, 
-                    datasets: [{ label: 'Value', data: data.history.total_value, borderColor: '#00D2FF', backgroundColor: 'rgba(0, 210, 255, 0.1)', fill: true, tension: 0.4, pointRadius: 0 }] 
-                }, 
-                options: { 
-                    responsive: true, 
-                    maintainAspectRatio: false, 
-                    scales: { 
-                        y: { ticks: { color: '#94A3B8', font: { size: window.innerWidth < 768 ? 9 : 11 } } }, 
-                        x: { ticks: { color: '#94A3B8', maxTicksLimit: window.innerWidth < 768 ? 6 : 12, font: { size: window.innerWidth < 768 ? 9 : 11 } } } 
-                    }, 
-                    plugins: { legend: { display: false } } 
-                } 
+            // Value axis and tooltip are masked while amounts are hidden; the curve's shape stays
+            valueChart = new Chart(document.getElementById('valueChart'), {
+                type: 'line',
+                data: {
+                    labels: data.history.dates,
+                    datasets: [{ label: 'Value', data: data.history.total_value, borderColor: '#00D2FF', backgroundColor: 'rgba(0, 210, 255, 0.1)', fill: true, tension: 0.4, pointRadius: 0 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { ticks: { color: '#94A3B8', font: { size: window.innerWidth < 768 ? 9 : 11 }, callback: value => hisaabPrivacy.isHidden() ? '' : value.toLocaleString('en-IN') } },
+                        x: { ticks: { color: '#94A3B8', maxTicksLimit: window.innerWidth < 768 ? 6 : 12, font: { size: window.innerWidth < 768 ? 9 : 11 } } }
+                    },
+                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `Value: ${hisaabPrivacy.amount('₹' + ctx.parsed.y.toLocaleString('en-IN'))}` } } }
+                }
             });
+            hisaabPrivacy.onChange(() => valueChart.update('none'));
             
             // Initial Model Calculation
             calculateNiftyTriNav();
@@ -1185,7 +1190,7 @@
 
             const tbody = document.getElementById('assets-body'); tbody.innerHTML = '';
             data.assets.sort((a, b) => b.value - a.value).forEach(asset => {
-                tbody.innerHTML += `<tr><td><div style="font-weight:600;">${asset.name}</div><div style="font-size:0.7rem; color:var(--text-secondary);">${asset.category}</div></td><td style="color:var(--accent-blue); font-weight:600;">₹${asset.value.toLocaleString()}</td><td style="color:var(--text-secondary);">${((asset.value/data.metrics.final_value)*100).toFixed(2)}%</td></tr>`;
+                tbody.innerHTML += `<tr><td><div style="font-weight:600;">${asset.name}</div><div style="font-size:0.7rem; color:var(--text-secondary);">${asset.category}</div></td><td style="color:var(--accent-blue); font-weight:600;"><span class="sensitive">₹${asset.value.toLocaleString()}</span></td><td style="color:var(--text-secondary);">${((asset.value/data.metrics.final_value)*100).toFixed(2)}%</td></tr>`;
             });
         }
 
@@ -1491,7 +1496,8 @@
             const triMDD = calculateMDD(nifty50TriNav);
 
             document.getElementById('rep-nav-growth').textContent = portNavGrowth.toFixed(2) + '%';
-            document.getElementById('rep-total').textContent = '₹' + (dashboardData.metrics.final_value / 100000).toFixed(2) + ' L';
+            // The PDF is a snapshot, so masked amounts are written in directly rather than via CSS
+            document.getElementById('rep-total').textContent = hisaabPrivacy.amount('₹' + (dashboardData.metrics.final_value / 100000).toFixed(2) + ' L');
             document.getElementById('rep-vol').textContent = portVol.toFixed(2) + '%';
             document.getElementById('rep-mdd').textContent = portMDD.toFixed(2) + '%';
             document.getElementById('rep-sharpe').textContent = ((portAnnGrowth - 5.5) / portVol).toFixed(2);
@@ -1505,13 +1511,14 @@
             const catMap = {}; dashboardData.assets.forEach(a => catMap[a.category] = (catMap[a.category] || 0) + a.value);
             const sortedCats = Object.entries(catMap).sort((a,b) => b[1]-a[1]);
             const catTable = document.getElementById('rep-cat-table').querySelector('tbody'); catTable.innerHTML = '';
-            sortedCats.forEach(([cat, val]) => { catTable.innerHTML += `<tr><td><strong>${cat}</strong></td><td style="text-align:right;">${((val/dashboardData.metrics.final_value)*100).toFixed(1)}%</td><td style="text-align:right;">₹${(val/1000).toFixed(1)}k</td></tr>`; });
+            sortedCats.forEach(([cat, val]) => { catTable.innerHTML += `<tr><td><strong>${cat}</strong></td><td style="text-align:right;">${((val/dashboardData.metrics.final_value)*100).toFixed(1)}%</td><td style="text-align:right;">${hisaabPrivacy.amount(`₹${(val/1000).toFixed(1)}k`)}</td></tr>`; });
 
             const holdTable = document.getElementById('rep-holdings-table').querySelector('tbody'); holdTable.innerHTML = '';
-            dashboardData.assets.sort((a,b) => b.value - a.value).forEach(a => { holdTable.innerHTML += `<tr><td><strong>${a.name}</strong></td><td>${a.category}</td><td style="text-align:right;">${((a.value/dashboardData.metrics.final_value)*100).toFixed(1)}%</td><td style="text-align:right;">₹${a.value.toLocaleString()}</td></tr>`; });
+            dashboardData.assets.sort((a,b) => b.value - a.value).forEach(a => { holdTable.innerHTML += `<tr><td><strong>${a.name}</strong></td><td>${a.category}</td><td style="text-align:right;">${((a.value/dashboardData.metrics.final_value)*100).toFixed(1)}%</td><td style="text-align:right;">${hisaabPrivacy.amount(`₹${a.value.toLocaleString()}`)}</td></tr>`; });
 
             const pdfChartOptions = { responsive: true, maintainAspectRatio: false, animation: false, scales: { x: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 7, weight: 'bold' } } }, y: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 7, weight: 'bold' } } } } };
-            new Chart(document.getElementById('repValueChart'), { type: 'line', data: { labels: dashboardData.history.dates, datasets: [{ data: dashboardData.history.total_value, borderColor: '#00D2FF', borderWidth: 1.5, pointRadius: 0, fill: false }] }, options: { ...pdfChartOptions, plugins: { legend: { display: false } } } });
+            const repValueScales = hisaabPrivacy.isHidden() ? { ...pdfChartOptions.scales, y: { ...pdfChartOptions.scales.y, ticks: { ...pdfChartOptions.scales.y.ticks, callback: () => '' } } } : pdfChartOptions.scales;
+            new Chart(document.getElementById('repValueChart'), { type: 'line', data: { labels: dashboardData.history.dates, datasets: [{ data: dashboardData.history.total_value, borderColor: '#00D2FF', borderWidth: 1.5, pointRadius: 0, fill: false }] }, options: { ...pdfChartOptions, scales: repValueScales, plugins: { legend: { display: false } } } });
             new Chart(document.getElementById('repNavChart'), { type: 'line', data: { labels: dashboardData.history.dates, datasets: [{ label: 'Portfolio', data: dashboardData.history.nav, borderColor: '#9D50BB', borderWidth: 2, pointRadius: 0 }, { label: 'Model', data: dynamicModelNav, borderColor: '#64748B', borderWidth: 1.5, borderDash: [4,4], pointRadius: 0 }, { label: 'Nifty 50 TRI', data: nifty50TriNav, borderColor: '#00D2FF', borderWidth: 1.5, borderDash: [2,2], pointRadius: 0 }] }, options: { ...pdfChartOptions, plugins: { legend: { display: true, position: 'top', align: 'end', labels: { boxWidth: 10, font: { size: 8, weight: 'bold' } } } } } });
             const catLabelsOrdered = sortedCats.map(x => x[0]);
             new Chart(document.getElementById('repConcChart'), { type: 'line', data: { labels: dashboardData.history.dates, datasets: catLabelsOrdered.map(cat => ({ label: cat, data: dashboardData.history.allocation.map(d => d[cat] || 0), backgroundColor: (CATEGORY_COLORS[cat] || '#6366F1') + 'BB', borderColor: CATEGORY_COLORS[cat] || '#6366F1', fill: true, pointRadius: 0, borderWidth: 1 })) }, options: { ...pdfChartOptions, scales: { ...pdfChartOptions.scales, y: { stacked: true, max: 100 } }, plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 8 } } } } } });

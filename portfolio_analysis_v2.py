@@ -741,7 +741,7 @@ def main():
             sharpe = (port_ann_growth - 5.5) / port_vol if port_vol > 0 else 0
             
             # Replacements
-            html = re.sub(r'<div class="card-value">[^<]+</div>', f'<div class="card-value">₹{format_indian(final_value)}</div>', html)
+            html = re.sub(r'<div class="card-value[^"]*">[^<]+</div>', f'<div class="card-value sensitive">₹{format_indian(final_value)}</div>', html)
             
             sign = "+" if portfolio_xirr >= 0 else ""
             html = re.sub(r'<div class="card-change">[^<]+<span', f'<div class="card-change">{sign}{portfolio_xirr*100:.2f}% <span', html)

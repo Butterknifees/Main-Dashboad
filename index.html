@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hisaab | Powered by Play Theory</title>
     <link rel="stylesheet" href="hisaab_styles.css">
+    <script src="privacy.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -19,6 +20,7 @@
         <nav>
             <div class="logo" onclick="location.href='index.html'" style="cursor:pointer">HISAAB<span class="dot">.</span></div>
             <div class="powered-by" style="display:flex;align-items:center;gap:1.5rem">
+                <button type="button" class="btn-nav-home privacy-toggle"></button>
                 <span class="btn-nav-home" onclick="location.href='upload.html'">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     Upload Data
@@ -48,7 +50,7 @@
                         <span class="card-title">Live Portfolio Value</span>
                     </div>
                     <div class="card-body">
-                        <div class="card-value">₹9,04,207.92</div>
+                        <div class="card-value sensitive">₹9,04,207.92</div>
                         <div class="card-change">+17.52% <span style="font-size:0.75rem;color:var(--text-secondary);font-weight:normal;">XIRR</span></div>
                         <svg class="chart-svg" viewBox="0 0 300 100">
                             <defs>

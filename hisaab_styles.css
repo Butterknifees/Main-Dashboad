@@ -776,3 +776,29 @@ footer {
 .btn-nav-home:hover {
     color: var(--accent-blue);
 }
+
+/* Privacy toggle (privacy.js): mask rupee amounts, keep percentages visible */
+.privacy-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+}
+
+.amounts-hidden .sensitive {
+    position: relative;
+    visibility: hidden;
+    user-select: none;
+}
+
+.amounts-hidden .sensitive::after {
+    content: '\20B9\00A0\2022\2022\2022\2022\2022\2022'; /* "₹ ••••••" */
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+}
