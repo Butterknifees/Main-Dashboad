@@ -46,7 +46,13 @@ def parse_and_store(text, conn_main, conn_backup):
                 if nav_str == "N.A." or not nav_str: continue
                 nav = float(nav_str)
                 
-                name = parts[col_map['Scheme Name']].strip() if 'Scheme Name' in col_map else "Unknown"
+                name_col = 'Scheme Name' if 'Scheme Name' in col_map else 'NAV Name'
+                name = parts[col_map[name_col]].strip() if name_col in col_map else "Unknown"
+                # Newer reports carry Plan/Option as separate columns; fold them into the name
+                for extra_col in ('Plan', 'Option'):
+                    extra = parts[col_map[extra_col]].strip() if extra_col in col_map else ""
+                    if extra and extra.lower() not in name.lower():
+                        name = f"{name} - {extra}"
                 isin_g = parts[col_map['ISIN Div Payout/ISIN Growth']].strip() if 'ISIN Div Payout/ISIN Growth' in col_map else ""
                 
                 dt_obj = datetime.strptime(date_str, "%d-%b-%Y")
@@ -105,8 +111,12 @@ def backfill_recent():
     conn_main = sqlite3.connect(DB_MAIN) if os.path.exists(DB_MAIN) else None
     conn_backup = sqlite3.connect(DB_BACKUP) if os.path.exists(DB_BACKUP) else None
     
-    # We want to fill the gap from 2026-05-20 to 2026-05-26 (today)
+    # Fill the gap from the day after the latest NAV in the main DB up to today
     start_date = datetime(2026, 5, 20)
+    if conn_main:
+        last = conn_main.execute("SELECT MAX(date) FROM nav_history").fetchone()[0]
+        if last:
+            start_date = datetime.strptime(last, "%Y-%m-%d") + timedelta(days=1)
     end_date = datetime.now()
     
     current_date = start_date

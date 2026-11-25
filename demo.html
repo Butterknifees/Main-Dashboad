@@ -674,6 +674,13 @@
                     <span class="tooltip-text">Extended Internal Rate of Return (XIRR) calculates the annualized rate of return for a series of cash flows occurring at irregular intervals, factoring in the precise timing of all buys and sells.</span>
                 </div>
             </div>
+            <div class="metric-card glass">
+                <div class="metric-value" id="val-nav-cagr">--%</div>
+                <div class="metric-label tooltip-container">
+                    NAV CAGR <span class="info-icon">i</span>
+                    <span class="tooltip-text">Compound annual growth of the portfolio's unitized NAV (base 100). Unlike XIRR, it ignores the size and timing of your buys and sells, so it reflects how well the holdings themselves performed, like a mutual fund's CAGR.</span>
+                </div>
+            </div>
             <div class="metric-card glass"><div class="metric-value" id="val-total">₹0</div><div class="metric-label">Current Net Value</div></div>
             <div class="metric-card glass">
                 <div class="metric-value" id="val-vol">--%</div>
@@ -792,7 +799,9 @@
             "ATHERENERG.NS": "Ather Energy",
             "AEQUS.NS": "Aequs Limited",
             "GROWW.NS": "Groww (Billionbrains Garage)",
-            "RENTOMOJO": "Rentomojo Limited",
+            "RENTOMOJO.NS": "Rentomojo Limited",
+            "JPL.NS": "Jio Platforms",
+            "STUDDS.NS": "Studds Accessories",
             "NSE": "National Stock Exchange of India"
         };
 
@@ -1128,6 +1137,7 @@
             const data = dashboardData;
             document.getElementById('analysis-period').textContent = `Period: ${data.metrics.period}`;
             document.getElementById('val-xirr').textContent = `${data.metrics.xirr}%`;
+            document.getElementById('val-nav-cagr').textContent = typeof data.metrics.nav_cagr === 'number' ? `${data.metrics.nav_cagr}%` : '--%';
             document.getElementById('val-total').textContent = `₹${data.metrics.final_value.toLocaleString()}`;
             document.getElementById('val-vol').textContent = `${data.metrics.annualized_volatility}%`;
             document.getElementById('val-daily-vol').textContent = `${data.metrics.daily_volatility}%`;

@@ -48,8 +48,8 @@
                         <span class="card-title">Live Portfolio Value</span>
                     </div>
                     <div class="card-body">
-                        <div class="card-value">₹7,11,708.90</div>
-                        <div class="card-change">+3.66% <span style="font-size:0.75rem;color:var(--text-secondary);font-weight:normal;">XIRR</span></div>
+                        <div class="card-value">₹9,04,207.92</div>
+                        <div class="card-change">+17.52% <span style="font-size:0.75rem;color:var(--text-secondary);font-weight:normal;">XIRR</span></div>
                         <svg class="chart-svg" viewBox="0 0 300 100">
                             <defs>
                                 <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
@@ -63,9 +63,10 @@
                             <circle cx="300" cy="15" r="10" fill="var(--accent-blue)" opacity="0.3" class="ping-circle"></circle>
                         </svg>
                         <div class="card-stats">
-                            <div class="stat-pill"><span class="label">Sharpe:</span> <span class="val">0.96</span></div>
+                            <div class="stat-pill"><span class="label">Sharpe:</span> <span class="val">1.41</span></div>
                             <div class="stat-pill"><span class="label">Beta:</span> <span class="val">0.87</span></div>
-                            <div class="stat-pill"><span class="label">Volatility:</span> <span class="val">12.21%</span></div>
+                            <div class="stat-pill"><span class="label">Volatility:</span> <span class="val">11.58%</span></div>
+                            <div class="stat-pill"><span class="label">NAV CAGR:</span> <span class="val">21.82%</span></div>
                         </div>
                     </div>
                 </div>
@@ -165,6 +166,9 @@
                     statPills[0].textContent = sharpe.toFixed(2);
                     statPills[1].textContent = "0.87";
                     statPills[2].textContent = `${vol.toFixed(2)}%`;
+                }
+                if (statPills.length >= 4 && typeof data.metrics.nav_cagr === 'number') {
+                    statPills[3].textContent = `${data.metrics.nav_cagr.toFixed(2)}%`;
                 }
 
                 // Draw SVG path

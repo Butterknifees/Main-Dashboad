@@ -263,7 +263,9 @@ def get_prices(assets, start_date, end_date):
         "GROWW": "INE0HOQ01053",
         "DIACABS": "INE989C01038",
         "RENTOMOJO": "INE08T701025",
-        "NSE": "INE721I01024"
+        "NSE": "INE721I01024",
+        "JPL": "INE0BJO01010",
+        "STUDDS": "INE00Q601028"
     }
     
     mf_name_map = {
@@ -436,9 +438,10 @@ def main():
         for _, r in tx_df.iterrows():
             aid = r['id']
             if aid not in seen:
-                assets.append({'id': aid, 'source': r['source'], 'name': r['name']})
+                # price/date let get_prices seed unlisted assets (e.g. NSE) with their execution price
+                assets.append({'id': aid, 'source': r['source'], 'name': r['name'], 'price': r['price'], 'date': r['date']})
                 seen.add(aid)
-                
+
     # Add starting holdings assets
     for aid, qty in starting_holdings.items():
         if aid not in seen:
@@ -570,6 +573,10 @@ def main():
         nav_base = trimmed_nav[0]
         trimmed_nav = [(v / nav_base) * 100 for v in trimmed_nav]
 
+    # NAV CAGR: annualized growth of the time-weighted NAV (unlike XIRR, ignores cash-flow timing)
+    nav_years = (pd.to_datetime(trimmed_dates[-1]) - pd.to_datetime(trimmed_dates[0])).days / 365.25 if trimmed_dates else 0
+    nav_cagr = ((trimmed_nav[-1] / 100) ** (1 / nav_years) - 1) if nav_years > 0 and trimmed_nav else 0
+
     # Advanced Metrics Helper
     def get_max_drawdown(nav):
         if not nav: return 0
@@ -673,6 +680,7 @@ def main():
         "portfolio_name": "Client Portfolio" if client_mode else "Demo Portfolio",
         "metrics": {
             "xirr": sanitize(round(portfolio_xirr * 100, 2)),
+            "nav_cagr": sanitize(round(nav_cagr * 100, 2)),
             "daily_volatility": sanitize(round(volatility, 4)),
             "annualized_volatility": sanitize(round(volatility * np.sqrt(252), 2)),
             "final_value": sanitize(round(final_value, 2)),
@@ -728,8 +736,7 @@ def main():
             import re
             
             # Calculate Sharpe
-            years = (pd.to_datetime(trimmed_dates[-1]) - pd.to_datetime(trimmed_dates[0])).days / 365.25
-            port_ann_growth = ((trimmed_nav[-1] / 100) ** (1 / years) - 1) * 100 if years > 0 else 0
+            port_ann_growth = nav_cagr * 100
             port_vol = volatility * np.sqrt(252)
             sharpe = (port_ann_growth - 5.5) / port_vol if port_vol > 0 else 0
             
@@ -750,7 +757,13 @@ def main():
                 f'<div class="stat-pill"><span class="label">Sharpe:</span> <span class="val">{sharpe:.2f}</span></div>',
                 html
             )
-            
+
+            html = re.sub(
+                r'<div class="stat-pill"><span class="label">NAV CAGR:</span> <span class="val">[^<]+</span></div>',
+                f'<div class="stat-pill"><span class="label">NAV CAGR:</span> <span class="val">{nav_cagr * 100:.2f}%</span></div>',
+                html
+            )
+
             with open(index_path, 'w', encoding='utf-8') as f:
                 f.write(html)
             print(f"Statically updated metrics inside index.html successfully.")

@@ -85,6 +85,16 @@ def update_all_schemes():
     new_schemes_count = 0
 
     lines = response.text.splitlines()
+
+    # AMFI moved Plan/Option into their own columns, so map NAV/Date positions from the header
+    header = [h.strip() for h in lines[0].split(";")] if lines else []
+    if "Net Asset Value" in header and "Date" in header:
+        col_map = {h: i for i, h in enumerate(header)}
+        nav_idx, date_idx = col_map["Net Asset Value"], col_map["Date"]
+        extra_idxs = [col_map[c] for c in ("Plan", "Option") if c in col_map]
+    else:
+        nav_idx, date_idx, extra_idxs = 4, 5, []
+
     for line in lines:
         line = line.strip()
         if not line: continue
@@ -101,12 +111,17 @@ def update_all_schemes():
 
         if ";" in line:
             parts = line.split(";")
-            if len(parts) >= 6:
+            if len(parts) > date_idx:
                 code = parts[0].strip()
                 isin_g = parts[1].strip()
                 isin_d = parts[2].strip()
                 name = parts[3].strip()
-                
+                # Fold Plan/Option back into the name so the direct/growth checks still work
+                for idx in extra_idxs:
+                    extra = parts[idx].strip()
+                    if extra and extra.lower() not in name.lower():
+                        name = f"{name} - {extra}"
+
                 name_lower = name.lower()
                 is_direct = "direct" in name_lower or "dir" in name_lower
                 is_regular = "regular" in name_lower
@@ -114,11 +129,11 @@ def update_all_schemes():
                 is_growth = "growth" in name_lower or "gr" in name_lower
                 
                 try:
-                    nav = float(parts[4].strip())
+                    nav = float(parts[nav_idx].strip())
                 except ValueError:
                     continue # Skip if NAV is "N.A." or invalid
-                
-                date_str = parts[5].strip()
+
+                date_str = parts[date_idx].strip()
                 # Format date to YYYY-MM-DD for better sorting in SQLite
                 try:
                     dt_obj = datetime.strptime(date_str, "%d-%b-%Y")

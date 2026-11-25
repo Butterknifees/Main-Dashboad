@@ -1,23 +1,24 @@
 {
-    "portfolio_name": "Client Portfolio",
+    "portfolio_name": "Demo Portfolio",
     "metrics": {
-        "xirr": 3.66,
-        "daily_volatility": 0.769,
-        "annualized_volatility": 12.21,
-        "final_value": 711708.9,
-        "period": "2025-08-04 to 2026-09-27",
+        "xirr": 17.52,
+        "nav_cagr": 21.82,
+        "daily_volatility": 0.7296,
+        "annualized_volatility": 11.58,
+        "final_value": 904207.92,
+        "period": "2025-08-04 to 2026-11-25",
         "comparison": {
             "portfolio": {
-                "return": 3.66,
-                "volatility": 12.21,
+                "return": 17.52,
+                "volatility": 11.58,
                 "max_drawdown": -8.01,
-                "avg_return": 11.5
+                "avg_return": 14.07
             },
             "model": {
                 "return": 18.4,
-                "volatility": 8.85,
+                "volatility": 8.72,
                 "max_drawdown": -11.34,
-                "avg_return": 6.03
+                "avg_return": 4.8
             }
         }
     },
@@ -442,7 +443,66 @@
             "2026-09-24",
             "2026-09-25",
             "2026-09-26",
-            "2026-09-27"
+            "2026-09-27",
+            "2026-09-28",
+            "2026-09-29",
+            "2026-09-30",
+            "2026-10-01",
+            "2026-10-02",
+            "2026-10-03",
+            "2026-10-04",
+            "2026-10-05",
+            "2026-10-06",
+            "2026-10-07",
+            "2026-10-08",
+            "2026-10-09",
+            "2026-10-10",
+            "2026-10-11",
+            "2026-10-12",
+            "2026-10-13",
+            "2026-10-14",
+            "2026-10-15",
+            "2026-10-16",
+            "2026-10-17",
+            "2026-10-18",
+            "2026-10-19",
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-25",
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29",
+            "2026-10-30",
+            "2026-10-31",
+            "2026-11-01",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-21",
+            "2026-11-22",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25"
         ],
         "nav": [
             100.0,
@@ -533,9 +593,9 @@
             110.43,
             112.18,
             112.01,
-            112.02,
-            112.02,
-            112.02,
+            112.0,
+            112.0,
+            112.0,
             112.47,
             112.02,
             112.02,
@@ -578,7 +638,7 @@
             116.44,
             116.44,
             116.44,
-            116.45,
+            116.44,
             115.76,
             115.42,
             115.59,
@@ -860,11 +920,70 @@
             125.09,
             124.67,
             124.3,
-            120.8,
-            119.98,
-            120.06,
-            120.06,
-            120.06
+            124.49,
+            123.68,
+            123.76,
+            123.76,
+            123.76,
+            122.69,
+            122.34,
+            122.4,
+            121.71,
+            121.71,
+            121.71,
+            121.71,
+            122.04,
+            123.09,
+            123.06,
+            121.49,
+            122.21,
+            122.21,
+            122.21,
+            122.49,
+            122.93,
+            122.57,
+            122.89,
+            123.31,
+            123.31,
+            123.31,
+            122.69,
+            122.69,
+            121.95,
+            121.52,
+            120.41,
+            120.41,
+            120.41,
+            121.99,
+            123.22,
+            123.16,
+            123.76,
+            124.13,
+            124.13,
+            124.13,
+            124.79,
+            125.77,
+            126.86,
+            127.34,
+            127.75,
+            127.75,
+            127.75,
+            128.91,
+            128.91,
+            129.57,
+            130.01,
+            129.9,
+            129.9,
+            129.9,
+            129.73,
+            129.7,
+            129.33,
+            129.91,
+            130.24,
+            130.24,
+            130.24,
+            129.68,
+            129.68,
+            129.47
         ],
         "model_nav": [
             100.0,
@@ -1286,7 +1405,66 @@
             109.66,
             109.82,
             109.82,
-            109.82
+            109.82,
+            108.42,
+            107.95,
+            108.0,
+            107.4,
+            107.4,
+            107.4,
+            107.4,
+            107.69,
+            108.16,
+            107.82,
+            106.6,
+            107.57,
+            107.57,
+            107.57,
+            107.25,
+            107.97,
+            107.58,
+            107.72,
+            108.1,
+            108.1,
+            108.1,
+            107.35,
+            107.35,
+            106.47,
+            105.94,
+            104.95,
+            104.95,
+            104.95,
+            105.36,
+            105.54,
+            105.8,
+            106.08,
+            105.57,
+            105.57,
+            105.57,
+            105.95,
+            106.62,
+            108.15,
+            109.44,
+            109.6,
+            109.6,
+            109.6,
+            110.04,
+            110.04,
+            110.49,
+            110.53,
+            110.05,
+            110.05,
+            110.05,
+            109.58,
+            109.91,
+            109.13,
+            109.42,
+            109.38,
+            109.38,
+            109.38,
+            108.72,
+            108.72,
+            108.75
         ],
         "total_value": [
             19999.02,
@@ -1377,9 +1555,9 @@
             86381.88,
             87750.32,
             87616.47,
-            116623.9,
-            116623.9,
-            116623.9,
+            116607.01,
+            116607.01,
+            116607.01,
             117097.98,
             116625.35,
             116625.35,
@@ -1422,7 +1600,7 @@
             143151.61,
             143151.61,
             143151.61,
-            150657.0,
+            150651.23,
             149772.12,
             149322.23,
             149541.29,
@@ -1704,11 +1882,70 @@
             716477.33,
             714045.51,
             711946.78,
-            716054.5,
-            711232.11,
-            711708.9,
-            711708.9,
-            711708.9
+            737995.85,
+            733154.01,
+            733636.65,
+            733636.65,
+            733636.65,
+            727313.56,
+            741537.7,
+            741924.68,
+            764581.22,
+            764581.22,
+            764581.22,
+            764581.22,
+            783692.13,
+            790478.92,
+            792112.8,
+            782033.2,
+            786627.23,
+            786627.23,
+            786627.23,
+            788464.38,
+            791257.93,
+            788967.67,
+            790985.72,
+            793735.64,
+            793735.64,
+            793735.64,
+            789725.56,
+            789725.56,
+            784955.64,
+            782213.56,
+            775051.97,
+            775051.97,
+            775051.97,
+            785216.51,
+            793163.33,
+            794086.97,
+            800956.72,
+            805325.6,
+            805325.6,
+            805325.6,
+            860801.06,
+            867575.63,
+            875123.3,
+            878424.2,
+            881299.16,
+            881299.16,
+            881299.16,
+            895395.03,
+            895395.03,
+            900953.35,
+            904025.24,
+            907196.14,
+            907196.14,
+            907196.14,
+            906062.58,
+            905826.03,
+            903271.69,
+            907319.35,
+            909571.67,
+            909571.67,
+            909571.67,
+            905676.36,
+            905676.36,
+            904207.92
         ],
         "allocation": [
             {
@@ -2154,20 +2391,20 @@
             {
                 "Gold": 32.0,
                 "Silver": 5.12,
-                "Mid Cap": 60.3,
-                "Other": 2.59
+                "Mid Cap": 60.31,
+                "Other": 2.57
             },
             {
                 "Gold": 32.0,
                 "Silver": 5.12,
-                "Mid Cap": 60.3,
-                "Other": 2.59
+                "Mid Cap": 60.31,
+                "Other": 2.57
             },
             {
                 "Gold": 32.0,
                 "Silver": 5.12,
-                "Mid Cap": 60.3,
-                "Other": 2.59
+                "Mid Cap": 60.31,
+                "Other": 2.57
             },
             {
                 "Gold": 32.02,
@@ -2673,7 +2910,7 @@
                 "Gold": 36.96,
                 "Mid Cap": 52.07,
                 "Large Cap": 5.21,
-                "Sectoral/Thematic": 5.7
+                "Sectoral/Thematic": 5.76
             },
             {
                 "Gold": 34.66,
@@ -4388,44 +4625,516 @@
                 "Mid Cap": 10.01
             },
             {
-                "Gold": 1.11,
-                "Large Cap": 6.32,
-                "Sectoral/Thematic": 24.67,
-                "Arbitrage": 40.65,
-                "Other": 17.24,
-                "Mid Cap": 10.01
+                "Gold": 1.08,
+                "Large Cap": 6.13,
+                "Sectoral/Thematic": 23.94,
+                "Arbitrage": 39.44,
+                "Other": 19.7,
+                "Mid Cap": 9.71
             },
             {
-                "Gold": 1.11,
-                "Large Cap": 6.24,
-                "Sectoral/Thematic": 24.66,
-                "Arbitrage": 40.9,
-                "Other": 17.19,
+                "Gold": 1.07,
+                "Large Cap": 6.05,
+                "Sectoral/Thematic": 23.92,
+                "Arbitrage": 39.67,
+                "Other": 19.67,
+                "Mid Cap": 9.61
+            },
+            {
+                "Gold": 1.08,
+                "Large Cap": 6.03,
+                "Sectoral/Thematic": 23.95,
+                "Arbitrage": 39.67,
+                "Other": 19.7,
+                "Mid Cap": 9.58
+            },
+            {
+                "Gold": 1.08,
+                "Large Cap": 6.03,
+                "Sectoral/Thematic": 23.95,
+                "Arbitrage": 39.67,
+                "Other": 19.7,
+                "Mid Cap": 9.58
+            },
+            {
+                "Gold": 1.08,
+                "Large Cap": 6.03,
+                "Sectoral/Thematic": 23.95,
+                "Arbitrage": 39.67,
+                "Other": 19.7,
+                "Mid Cap": 9.58
+            },
+            {
+                "Gold": 1.06,
+                "Large Cap": 6.02,
+                "Sectoral/Thematic": 23.79,
+                "Arbitrage": 40.03,
+                "Other": 19.58,
+                "Mid Cap": 9.52
+            },
+            {
+                "Gold": 1.04,
+                "Large Cap": 5.9,
+                "Sectoral/Thematic": 24.13,
+                "Arbitrage": 39.14,
+                "Other": 20.53,
+                "Mid Cap": 9.26
+            },
+            {
+                "Gold": 1.05,
+                "Large Cap": 5.85,
+                "Sectoral/Thematic": 24.0,
+                "Arbitrage": 39.24,
+                "Other": 20.63,
+                "Mid Cap": 9.23
+            },
+            {
+                "Gold": 1.01,
+                "Large Cap": 5.86,
+                "Sectoral/Thematic": 23.4,
+                "Arbitrage": 39.78,
+                "Other": 20.5,
+                "Mid Cap": 9.45
+            },
+            {
+                "Gold": 1.01,
+                "Large Cap": 5.86,
+                "Sectoral/Thematic": 23.4,
+                "Arbitrage": 39.78,
+                "Other": 20.5,
+                "Mid Cap": 9.45
+            },
+            {
+                "Gold": 1.01,
+                "Large Cap": 5.86,
+                "Sectoral/Thematic": 23.4,
+                "Arbitrage": 39.78,
+                "Other": 20.5,
+                "Mid Cap": 9.45
+            },
+            {
+                "Gold": 1.01,
+                "Large Cap": 5.86,
+                "Sectoral/Thematic": 23.4,
+                "Arbitrage": 39.78,
+                "Other": 20.5,
+                "Mid Cap": 9.45
+            },
+            {
+                "Gold": 0.99,
+                "Large Cap": 5.82,
+                "Sectoral/Thematic": 22.76,
+                "Arbitrage": 40.0,
+                "Other": 20.15,
+                "Mid Cap": 10.28
+            },
+            {
+                "Gold": 0.98,
+                "Large Cap": 5.86,
+                "Sectoral/Thematic": 22.9,
+                "Arbitrage": 39.68,
+                "Other": 20.31,
+                "Mid Cap": 10.27
+            },
+            {
+                "Gold": 0.98,
+                "Large Cap": 6.13,
+                "Sectoral/Thematic": 22.73,
+                "Arbitrage": 39.6,
+                "Other": 20.37,
+                "Mid Cap": 10.2
+            },
+            {
+                "Gold": 0.99,
+                "Large Cap": 6.11,
+                "Sectoral/Thematic": 22.52,
+                "Arbitrage": 40.09,
+                "Other": 20.15,
+                "Mid Cap": 10.13
+            },
+            {
+                "Gold": 0.99,
+                "Large Cap": 6.09,
+                "Sectoral/Thematic": 22.56,
+                "Arbitrage": 39.85,
+                "Other": 20.3,
+                "Mid Cap": 10.2
+            },
+            {
+                "Gold": 0.99,
+                "Large Cap": 6.09,
+                "Sectoral/Thematic": 22.56,
+                "Arbitrage": 39.85,
+                "Other": 20.3,
+                "Mid Cap": 10.2
+            },
+            {
+                "Gold": 0.99,
+                "Large Cap": 6.09,
+                "Sectoral/Thematic": 22.56,
+                "Arbitrage": 39.85,
+                "Other": 20.3,
+                "Mid Cap": 10.2
+            },
+            {
+                "Gold": 0.98,
+                "Large Cap": 6.0,
+                "Sectoral/Thematic": 22.55,
+                "Arbitrage": 39.82,
+                "Other": 20.48,
+                "Mid Cap": 10.16
+            },
+            {
+                "Gold": 0.98,
+                "Large Cap": 6.07,
+                "Sectoral/Thematic": 22.66,
+                "Arbitrage": 39.62,
+                "Other": 20.45,
+                "Mid Cap": 10.24
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.05,
+                "Sectoral/Thematic": 22.63,
+                "Arbitrage": 39.77,
+                "Other": 20.34,
+                "Mid Cap": 10.24
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.21,
+                "Sectoral/Thematic": 22.5,
+                "Arbitrage": 39.68,
+                "Other": 20.42,
+                "Mid Cap": 10.22
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.34,
+                "Sectoral/Thematic": 22.49,
+                "Arbitrage": 39.57,
+                "Other": 20.47,
+                "Mid Cap": 10.17
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.34,
+                "Sectoral/Thematic": 22.49,
+                "Arbitrage": 39.57,
+                "Other": 20.47,
+                "Mid Cap": 10.17
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.34,
+                "Sectoral/Thematic": 22.49,
+                "Arbitrage": 39.57,
+                "Other": 20.47,
+                "Mid Cap": 10.17
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.27,
+                "Sectoral/Thematic": 22.49,
+                "Arbitrage": 39.77,
+                "Other": 20.36,
+                "Mid Cap": 10.14
+            },
+            {
+                "Gold": 0.97,
+                "Large Cap": 6.27,
+                "Sectoral/Thematic": 22.49,
+                "Arbitrage": 39.77,
+                "Other": 20.36,
+                "Mid Cap": 10.14
+            },
+            {
+                "Gold": 0.96,
+                "Large Cap": 6.35,
+                "Sectoral/Thematic": 22.31,
+                "Arbitrage": 40.09,
+                "Other": 20.21,
+                "Mid Cap": 10.08
+            },
+            {
+                "Gold": 0.96,
+                "Large Cap": 6.38,
+                "Sectoral/Thematic": 22.32,
+                "Arbitrage": 40.18,
+                "Other": 20.11,
+                "Mid Cap": 10.05
+            },
+            {
+                "Gold": 0.95,
+                "Large Cap": 6.42,
+                "Sectoral/Thematic": 22.09,
+                "Arbitrage": 40.62,
+                "Other": 19.93,
+                "Mid Cap": 9.99
+            },
+            {
+                "Gold": 0.95,
+                "Large Cap": 6.42,
+                "Sectoral/Thematic": 22.09,
+                "Arbitrage": 40.62,
+                "Other": 19.93,
+                "Mid Cap": 9.99
+            },
+            {
+                "Gold": 0.95,
+                "Large Cap": 6.42,
+                "Sectoral/Thematic": 22.09,
+                "Arbitrage": 40.62,
+                "Other": 19.93,
+                "Mid Cap": 9.99
+            },
+            {
+                "Gold": 0.94,
+                "Large Cap": 6.42,
+                "Sectoral/Thematic": 22.09,
+                "Arbitrage": 40.04,
+                "Other": 20.59,
+                "Mid Cap": 9.92
+            },
+            {
+                "Gold": 0.93,
+                "Large Cap": 6.51,
+                "Sectoral/Thematic": 22.21,
+                "Arbitrage": 39.69,
+                "Other": 20.77,
                 "Mid Cap": 9.9
             },
             {
-                "Gold": 1.12,
-                "Large Cap": 6.21,
-                "Sectoral/Thematic": 24.68,
-                "Arbitrage": 40.89,
-                "Other": 17.22,
-                "Mid Cap": 9.88
+                "Gold": 0.94,
+                "Large Cap": 6.42,
+                "Sectoral/Thematic": 22.3,
+                "Arbitrage": 39.6,
+                "Other": 20.83,
+                "Mid Cap": 9.9
             },
             {
-                "Gold": 1.12,
-                "Large Cap": 6.21,
-                "Sectoral/Thematic": 24.68,
-                "Arbitrage": 40.89,
-                "Other": 17.22,
-                "Mid Cap": 9.88
+                "Gold": 0.93,
+                "Large Cap": 6.44,
+                "Sectoral/Thematic": 22.32,
+                "Arbitrage": 39.23,
+                "Other": 21.19,
+                "Mid Cap": 9.89
             },
             {
-                "Gold": 1.12,
-                "Large Cap": 6.21,
-                "Sectoral/Thematic": 24.68,
-                "Arbitrage": 40.89,
-                "Other": 17.22,
-                "Mid Cap": 9.88
+                "Gold": 0.91,
+                "Large Cap": 6.66,
+                "Sectoral/Thematic": 22.16,
+                "Arbitrage": 39.09,
+                "Other": 21.42,
+                "Mid Cap": 9.76
+            },
+            {
+                "Gold": 0.91,
+                "Large Cap": 6.66,
+                "Sectoral/Thematic": 22.16,
+                "Arbitrage": 39.09,
+                "Other": 21.42,
+                "Mid Cap": 9.76
+            },
+            {
+                "Gold": 0.91,
+                "Large Cap": 6.66,
+                "Sectoral/Thematic": 22.16,
+                "Arbitrage": 39.09,
+                "Other": 21.42,
+                "Mid Cap": 9.76
+            },
+            {
+                "Gold": 0.84,
+                "Large Cap": 6.76,
+                "Sectoral/Thematic": 21.21,
+                "Arbitrage": 39.29,
+                "Other": 21.51,
+                "Mid Cap": 10.4
+            },
+            {
+                "Gold": 0.83,
+                "Large Cap": 6.93,
+                "Sectoral/Thematic": 21.14,
+                "Arbitrage": 39.0,
+                "Other": 21.68,
+                "Mid Cap": 10.42
+            },
+            {
+                "Gold": 0.85,
+                "Large Cap": 6.89,
+                "Sectoral/Thematic": 21.28,
+                "Arbitrage": 38.63,
+                "Other": 21.84,
+                "Mid Cap": 10.52
+            },
+            {
+                "Gold": 0.86,
+                "Large Cap": 7.33,
+                "Sectoral/Thematic": 20.63,
+                "Arbitrage": 38.47,
+                "Other": 22.1,
+                "Mid Cap": 10.61
+            },
+            {
+                "Gold": 0.84,
+                "Large Cap": 7.48,
+                "Sectoral/Thematic": 20.56,
+                "Arbitrage": 38.4,
+                "Other": 22.16,
+                "Mid Cap": 10.56
+            },
+            {
+                "Gold": 0.84,
+                "Large Cap": 7.48,
+                "Sectoral/Thematic": 20.56,
+                "Arbitrage": 38.4,
+                "Other": 22.16,
+                "Mid Cap": 10.56
+            },
+            {
+                "Gold": 0.84,
+                "Large Cap": 7.48,
+                "Sectoral/Thematic": 20.56,
+                "Arbitrage": 38.4,
+                "Other": 22.16,
+                "Mid Cap": 10.56
+            },
+            {
+                "Gold": 0.83,
+                "Large Cap": 7.49,
+                "Sectoral/Thematic": 20.8,
+                "Arbitrage": 37.8,
+                "Other": 22.63,
+                "Mid Cap": 10.45
+            },
+            {
+                "Gold": 0.83,
+                "Large Cap": 7.49,
+                "Sectoral/Thematic": 20.8,
+                "Arbitrage": 37.8,
+                "Other": 22.63,
+                "Mid Cap": 10.45
+            },
+            {
+                "Gold": 0.82,
+                "Large Cap": 7.57,
+                "Sectoral/Thematic": 20.82,
+                "Arbitrage": 37.62,
+                "Other": 22.68,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.8,
+                "Large Cap": 7.5,
+                "Sectoral/Thematic": 20.84,
+                "Arbitrage": 37.46,
+                "Other": 22.88,
+                "Mid Cap": 10.51
+            },
+            {
+                "Gold": 0.79,
+                "Large Cap": 7.5,
+                "Sectoral/Thematic": 20.63,
+                "Arbitrage": 37.32,
+                "Other": 23.33,
+                "Mid Cap": 10.43
+            },
+            {
+                "Gold": 0.79,
+                "Large Cap": 7.5,
+                "Sectoral/Thematic": 20.63,
+                "Arbitrage": 37.32,
+                "Other": 23.33,
+                "Mid Cap": 10.43
+            },
+            {
+                "Gold": 0.79,
+                "Large Cap": 7.5,
+                "Sectoral/Thematic": 20.63,
+                "Arbitrage": 37.32,
+                "Other": 23.33,
+                "Mid Cap": 10.43
+            },
+            {
+                "Gold": 0.77,
+                "Large Cap": 7.66,
+                "Sectoral/Thematic": 20.46,
+                "Arbitrage": 37.41,
+                "Other": 23.26,
+                "Mid Cap": 10.44
+            },
+            {
+                "Gold": 0.77,
+                "Large Cap": 7.62,
+                "Sectoral/Thematic": 20.55,
+                "Arbitrage": 37.39,
+                "Other": 23.19,
+                "Mid Cap": 10.47
+            },
+            {
+                "Gold": 0.76,
+                "Large Cap": 7.61,
+                "Sectoral/Thematic": 20.63,
+                "Arbitrage": 37.5,
+                "Other": 23.09,
+                "Mid Cap": 10.41
+            },
+            {
+                "Gold": 0.75,
+                "Large Cap": 7.63,
+                "Sectoral/Thematic": 20.73,
+                "Arbitrage": 37.35,
+                "Other": 23.11,
+                "Mid Cap": 10.44
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.68,
+                "Sectoral/Thematic": 20.67,
+                "Arbitrage": 37.3,
+                "Other": 23.15,
+                "Mid Cap": 10.5
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.68,
+                "Sectoral/Thematic": 20.67,
+                "Arbitrage": 37.3,
+                "Other": 23.15,
+                "Mid Cap": 10.5
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.68,
+                "Sectoral/Thematic": 20.67,
+                "Arbitrage": 37.3,
+                "Other": 23.15,
+                "Mid Cap": 10.5
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.59,
+                "Sectoral/Thematic": 20.58,
+                "Arbitrage": 37.42,
+                "Other": 23.19,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.59,
+                "Sectoral/Thematic": 20.58,
+                "Arbitrage": 37.42,
+                "Other": 23.19,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.57,
+                "Sectoral/Thematic": 20.85,
+                "Arbitrage": 37.48,
+                "Other": 22.87,
+                "Mid Cap": 10.51
             }
         ]
     },
@@ -4434,109 +5143,115 @@
             "id": "INF179K01VX0",
             "name": "HDFC GOLD ETF FUND OF FUND - DIRECT PLAN",
             "category": "Gold",
-            "value": 7938.08
+            "value": 6550.76
         },
         {
             "id": "INF109K012M7",
             "name": "ICICI PRUDENTIAL NIFTY 50 INDEX FUND - DIRECT PLAN GROWTH",
             "category": "Large Cap",
-            "value": 10283.32
+            "value": 11268.75
         },
         {
             "id": "INF247L01DJ0",
             "name": "MOTILALAMC - MODEFENCE",
             "category": "Sectoral/Thematic",
-            "value": 67517.4
+            "value": 64045.9
         },
         {
             "id": "INF204KC1089",
             "name": "NIPPONAMC - NETFPHARMA",
             "category": "Sectoral/Thematic",
-            "value": 66636.6
+            "value": 86636.86
         },
         {
             "id": "INF109KC10S8",
             "name": "ICICIPRAMC - PSUBANKICI",
             "category": "Sectoral/Thematic",
-            "value": 32617.65
+            "value": 37834.14
         },
         {
             "id": "Kotak Arbitrage Fund Direct Growth",
             "name": "Kotak Arbitrage Fund Direct Growth",
             "category": "Arbitrage",
-            "value": 291012.72
+            "value": 338938.24
         },
         {
             "id": "INF204KB14I2",
             "name": "NIP IND ETF NIFTY BEES",
             "category": "Other",
-            "value": 39619.5
+            "value": 60872.49
         },
         {
             "id": "INF109KC11W8",
             "name": "ICICIPRAMC - ICICIM150",
             "category": "Mid Cap",
-            "value": 23846.13
+            "value": 30668.76
         },
         {
             "id": "HDFC Mid Cap Fund Direct Growth",
             "name": "HDFC Mid Cap Fund Direct Growth",
             "category": "Mid Cap",
-            "value": 46444.12
-        },
-        {
-            "id": "INF109KC19V3",
-            "name": "ICICIPRAMC - ICICIFMCG",
-            "category": "Sectoral/Thematic",
-            "value": 8906.4
+            "value": 64338.71
         },
         {
             "id": "INE397D01024",
             "name": "BHARTI AIRTEL LIMITED",
             "category": "Large Cap",
-            "value": 33922.6
+            "value": 57172.5
         },
         {
             "id": "INE953R01016",
             "name": "P N GADGIL JEWELLERS LTD",
             "category": "Other",
-            "value": 9082.5
+            "value": 8370.0
         },
         {
             "id": "INE0LEZ01016",
             "name": "ATHER ENERGY LIMITED",
             "category": "Other",
-            "value": 43413.0
+            "value": 69260.3
         },
         {
             "id": "INE947N01017",
             "name": "AEQUS LIMITED",
             "category": "Other",
-            "value": 8365.7
+            "value": 7353.86
         },
         {
             "id": "INE0HOQ01053",
             "name": "BILLIONBRAINS GARAGE VN L",
             "category": "Other",
-            "value": 19267.18
+            "value": 22400.44
         },
         {
             "id": "INE989C01038",
             "name": "DIAMOND POWER INFRA LTD",
             "category": "Other",
-            "value": 2836.0
+            "value": 2783.2
         },
         {
             "id": "INE08T701025",
             "name": "RENTOMOJO LIMITED",
             "category": "Other",
-            "value": 0.0
+            "value": 6063.2
         },
         {
             "id": "INE721I01024",
             "name": "National Stock Exchange of Ind",
             "category": "Other",
-            "value": 0.0
+            "value": 21420.0
+        },
+        {
+            "id": "INE0BJO01010",
+            "name": "JIO PLATFORMS LIMITED",
+            "category": "Other",
+            "value": 4192.8
+        },
+        {
+            "id": "INE00Q601028",
+            "name": "STUDDS ACCESSORIES LTD",
+            "category": "Other",
+            "value": 4037.0
         }
     ]
 }
