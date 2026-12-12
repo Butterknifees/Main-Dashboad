@@ -1,24 +1,24 @@
 {
     "portfolio_name": "Demo Portfolio",
     "metrics": {
-        "xirr": 17.52,
-        "nav_cagr": 21.82,
-        "daily_volatility": 0.7296,
-        "annualized_volatility": 11.58,
-        "final_value": 904207.92,
-        "period": "2025-08-04 to 2026-11-25",
+        "xirr": 20.57,
+        "nav_cagr": 23.01,
+        "daily_volatility": 0.7205,
+        "annualized_volatility": 11.44,
+        "final_value": 924649.07,
+        "period": "2025-08-04 to 2026-12-12",
         "comparison": {
             "portfolio": {
-                "return": 17.52,
-                "volatility": 11.58,
+                "return": 20.57,
+                "volatility": 11.44,
                 "max_drawdown": -8.01,
-                "avg_return": 14.07
+                "avg_return": 14.73
             },
             "model": {
                 "return": 18.4,
-                "volatility": 8.72,
+                "volatility": 8.61,
                 "max_drawdown": -11.34,
-                "avg_return": 4.8
+                "avg_return": 5.18
             }
         }
     },
@@ -502,7 +502,24 @@
             "2026-11-22",
             "2026-11-23",
             "2026-11-24",
-            "2026-11-25"
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27",
+            "2026-11-28",
+            "2026-11-29",
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12"
         ],
         "nav": [
             100.0,
@@ -983,7 +1000,24 @@
             130.24,
             129.68,
             129.68,
-            129.47
+            129.47,
+            129.81,
+            129.75,
+            129.75,
+            129.75,
+            131.43,
+            131.47,
+            130.94,
+            131.44,
+            131.59,
+            131.59,
+            131.59,
+            131.72,
+            132.31,
+            132.23,
+            132.11,
+            132.4,
+            132.4
         ],
         "model_nav": [
             100.0,
@@ -1464,7 +1498,24 @@
             109.38,
             108.72,
             108.72,
-            108.75
+            108.75,
+            109.11,
+            109.13,
+            109.13,
+            109.13,
+            109.68,
+            109.92,
+            109.12,
+            109.33,
+            109.22,
+            109.22,
+            109.22,
+            109.91,
+            110.1,
+            110.04,
+            109.72,
+            109.91,
+            109.91
         ],
         "total_value": [
             19999.02,
@@ -1945,7 +1996,24 @@
             909571.67,
             905676.36,
             905676.36,
-            904207.92
+            904207.92,
+            906617.45,
+            906188.36,
+            906188.36,
+            906188.36,
+            917888.11,
+            918217.27,
+            914452.35,
+            917944.45,
+            919048.56,
+            919048.56,
+            919048.56,
+            919910.46,
+            924050.67,
+            923521.76,
+            922635.21,
+            924649.07,
+            924649.07
         ],
         "allocation": [
             {
@@ -5135,6 +5203,142 @@
                 "Arbitrage": 37.48,
                 "Other": 22.87,
                 "Mid Cap": 10.51
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.5,
+                "Sectoral/Thematic": 20.85,
+                "Arbitrage": 37.38,
+                "Other": 23.05,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.4,
+                "Sectoral/Thematic": 21.01,
+                "Arbitrage": 37.4,
+                "Other": 22.97,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.4,
+                "Sectoral/Thematic": 21.01,
+                "Arbitrage": 37.4,
+                "Other": 22.97,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.4,
+                "Sectoral/Thematic": 21.01,
+                "Arbitrage": 37.4,
+                "Other": 22.97,
+                "Mid Cap": 10.49
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.54,
+                "Sectoral/Thematic": 21.12,
+                "Arbitrage": 36.93,
+                "Other": 23.29,
+                "Mid Cap": 10.4
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.39,
+                "Sectoral/Thematic": 21.4,
+                "Arbitrage": 36.91,
+                "Other": 23.15,
+                "Mid Cap": 10.42
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.29,
+                "Sectoral/Thematic": 21.35,
+                "Arbitrage": 37.06,
+                "Other": 23.17,
+                "Mid Cap": 10.41
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.27,
+                "Sectoral/Thematic": 21.42,
+                "Arbitrage": 36.92,
+                "Other": 23.3,
+                "Mid Cap": 10.37
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.25,
+                "Sectoral/Thematic": 21.47,
+                "Arbitrage": 36.88,
+                "Other": 23.33,
+                "Mid Cap": 10.36
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.25,
+                "Sectoral/Thematic": 21.47,
+                "Arbitrage": 36.88,
+                "Other": 23.33,
+                "Mid Cap": 10.36
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.25,
+                "Sectoral/Thematic": 21.47,
+                "Arbitrage": 36.88,
+                "Other": 23.33,
+                "Mid Cap": 10.36
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.26,
+                "Sectoral/Thematic": 21.57,
+                "Arbitrage": 36.84,
+                "Other": 23.26,
+                "Mid Cap": 10.36
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.16,
+                "Sectoral/Thematic": 21.57,
+                "Arbitrage": 36.68,
+                "Other": 23.54,
+                "Mid Cap": 10.33
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.16,
+                "Sectoral/Thematic": 21.63,
+                "Arbitrage": 36.7,
+                "Other": 23.47,
+                "Mid Cap": 10.34
+            },
+            {
+                "Gold": 0.71,
+                "Large Cap": 7.07,
+                "Sectoral/Thematic": 21.64,
+                "Arbitrage": 36.74,
+                "Other": 23.5,
+                "Mid Cap": 10.33
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.09,
+                "Sectoral/Thematic": 21.61,
+                "Arbitrage": 36.76,
+                "Other": 23.45,
+                "Mid Cap": 10.37
+            },
+            {
+                "Gold": 0.72,
+                "Large Cap": 7.09,
+                "Sectoral/Thematic": 21.61,
+                "Arbitrage": 36.76,
+                "Other": 23.45,
+                "Mid Cap": 10.37
             }
         ]
     },
@@ -5143,97 +5347,97 @@
             "id": "INF179K01VX0",
             "name": "HDFC GOLD ETF FUND OF FUND - DIRECT PLAN",
             "category": "Gold",
-            "value": 6550.76
+            "value": 6660.13
         },
         {
             "id": "INF109K012M7",
             "name": "ICICI PRUDENTIAL NIFTY 50 INDEX FUND - DIRECT PLAN GROWTH",
             "category": "Large Cap",
-            "value": 11268.75
+            "value": 11521.89
         },
         {
             "id": "INF247L01DJ0",
             "name": "MOTILALAMC - MODEFENCE",
             "category": "Sectoral/Thematic",
-            "value": 64045.9
+            "value": 70176.7
         },
         {
             "id": "INF204KC1089",
             "name": "NIPPONAMC - NETFPHARMA",
             "category": "Sectoral/Thematic",
-            "value": 86636.86
+            "value": 91018.36
         },
         {
             "id": "INF109KC10S8",
             "name": "ICICIPRAMC - PSUBANKICI",
             "category": "Sectoral/Thematic",
-            "value": 37834.14
+            "value": 38616.03
         },
         {
             "id": "Kotak Arbitrage Fund Direct Growth",
             "name": "Kotak Arbitrage Fund Direct Growth",
             "category": "Arbitrage",
-            "value": 338938.24
+            "value": 339933.65
         },
         {
             "id": "INF204KB14I2",
             "name": "NIP IND ETF NIFTY BEES",
             "category": "Other",
-            "value": 60872.49
+            "value": 60868.35
         },
         {
             "id": "INF109KC11W8",
             "name": "ICICIPRAMC - ICICIM150",
             "category": "Mid Cap",
-            "value": 30668.76
+            "value": 30997.26
         },
         {
             "id": "HDFC Mid Cap Fund Direct Growth",
             "name": "HDFC Mid Cap Fund Direct Growth",
             "category": "Mid Cap",
-            "value": 64338.71
+            "value": 64894.91
         },
         {
             "id": "INE397D01024",
             "name": "BHARTI AIRTEL LIMITED",
             "category": "Large Cap",
-            "value": 57172.5
+            "value": 54000.0
         },
         {
             "id": "INE953R01016",
             "name": "P N GADGIL JEWELLERS LTD",
             "category": "Other",
-            "value": 8370.0
+            "value": 8917.5
         },
         {
             "id": "INE0LEZ01016",
             "name": "ATHER ENERGY LIMITED",
             "category": "Other",
-            "value": 69260.3
+            "value": 75295.0
         },
         {
             "id": "INE947N01017",
             "name": "AEQUS LIMITED",
             "category": "Other",
-            "value": 7353.86
+            "value": 7819.32
         },
         {
             "id": "INE0HOQ01053",
             "name": "BILLIONBRAINS GARAGE VN L",
             "category": "Other",
-            "value": 22400.44
+            "value": 24111.27
         },
         {
             "id": "INE989C01038",
             "name": "DIAMOND POWER INFRA LTD",
             "category": "Other",
-            "value": 2783.2
+            "value": 3238.4
         },
         {
             "id": "INE08T701025",
             "name": "RENTOMOJO LIMITED",
             "category": "Other",
-            "value": 6063.2
+            "value": 6370.1
         },
         {
             "id": "INE721I01024",
@@ -5245,13 +5449,13 @@
             "id": "INE0BJO01010",
             "name": "JIO PLATFORMS LIMITED",
             "category": "Other",
-            "value": 4192.8
+            "value": 4177.2
         },
         {
             "id": "INE00Q601028",
             "name": "STUDDS ACCESSORIES LTD",
             "category": "Other",
-            "value": 4037.0
+            "value": 4613.0
         }
     ]
 }
